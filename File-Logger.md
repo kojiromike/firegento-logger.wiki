@@ -1,0 +1,1 @@
+If you choose both file based loggers, it will be logged twice!
