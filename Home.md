@@ -7,3 +7,5 @@ But we need a mildly more sophisticated logstash configuration. Firegento's own 
 So far, I haven't successfully sent a message from Magento to LogStash. The best I've been able to do is generate a stacktrace when the TCP port 6666 is closed. So there is some evidence that firegento-logger, configured to use TCP and port 6666, is attempting to open a socket on port 6666.
 
 I configured LogStash to take logs via TCP on port 6666 and connected to it using telnet. Lines I sent through telnet immediately appeared in Kibana, so I think that's working well. I just need to make firegento-logger try harder.
+
+I've been able to send messages from Magento to Logstash on port 6666 now in TCP mode, but only with the "plain" codec. (That's actually the default codec – I didn't specify a codec.) But if I switch to the JSON codec, I don't see the messages getting through anymore.
