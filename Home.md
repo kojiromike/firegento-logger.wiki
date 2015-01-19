@@ -5,3 +5,5 @@ When you start a pblittle/docker-logstash container it runs https://github.com/p
 But we need a mildly more sophisticated logstash configuration. Firegento's own wiki has a [sample configuration](https://github.com/firegento/firegento-logger/wiki/Logstash-Configuration). Next, I need a trivial way to send a test message. So I wrote a shell script to do that.
 
 So far, I haven't successfully sent a message from Magento to LogStash. The best I've been able to do is generate a stacktrace when the TCP port 6666 is closed. So there is some evidence that firegento-logger, configured to use TCP and port 6666, is attempting to open a socket on port 6666.
+
+I configured LogStash to take logs via TCP on port 6666 and connected to it using telnet. Lines I sent through telnet immediately appeared in Kibana, so I think that's working well. I just need to make firegento-logger try harder.
