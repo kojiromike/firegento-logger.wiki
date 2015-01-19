@@ -2,4 +2,6 @@ Disorganized notes on getting firegento-logger working with Magento, LogStash, D
 
 When you start a pblittle/docker-logstash container it runs https://github.com/pblittle/docker-logstash/blob/develop/1.4/base/bin/boot. If /opt/logstash/conf.d is empty or doesn't exist, that script creates it and downloads https://gist.githubusercontent.com/pblittle/1b7a2f02cd16fa1c58e9/raw/logstash_nxt.conf into it.
 
-But we need a mildly more sophisticated logstash configuration.
+But we need a mildly more sophisticated logstash configuration. Firegento's own wiki has a [sample configuration](https://github.com/firegento/firegento-logger/wiki/Logstash-Configuration). Next, I need a trivial way to send a test message. So I wrote a shell script to do that.
+
+So far, I haven't successfully sent a message from Magento to LogStash. The best I've been able to do is generate a stacktrace when the TCP port 6666 is closed. So there is some evidence that firegento-logger, configured to use TCP and port 6666, is attempting to open a socket on port 6666.
